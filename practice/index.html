@@ -35,7 +35,7 @@ document.getElementById("check").onclick = async () => {
   const out = document.getElementById("result");
   try {
     const url = document.getElementById("answer").value.trim();
-    if (!url.startsWith("https://raw.githubusercontent.com/")) throw new Error("Not a raw.githubusercontent.com URL");
+    if (!/^https?:\/\//.test(url)) throw new Error("Not a URL");
     const text = (await (await fetch(url, {cache: "no-store"})).text()).trim();
     const rows = text.split(/\r?\n/).map(l => l.split(",").map(c => c.trim()));
     if (rows[0].join(",").toLowerCase() !== "region,value") throw new Error("Header must be region,value");
